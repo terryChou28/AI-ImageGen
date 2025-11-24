@@ -26,10 +26,10 @@ const generateImage = async (req, res) => {
         const image_base64 = response.data[0].b64_json;
         const image_bytes = Buffer.from(image_base64, "base64");
 
-        const filePath = path.join(__dirname, "..", "image.png");
+        const filePath = path.join(__dirname, "..", "public", "image.png");
         fs.writeFileSync(filePath, image_bytes);
 
-        const imageUrl = "http://localhost:5000/image.png";
+        const imageUrl = "/image.png";
 
         // const response = await openai.images.generate({
         //     prompt: "Polar bear on ice skates",
